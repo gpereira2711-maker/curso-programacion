@@ -33,7 +33,7 @@ def leer_registros(conexion):
         for medico in resultados:
             print(medico)        
     except mysql.connector.Error as error:
-        print(f"Error al leerhhhgh los registros: {error}")
+        print(f"Error al los registros: {error}")
     finally:
         cursor.close()
 
