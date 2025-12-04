@@ -1,5 +1,8 @@
+from flask import flask, render_template
 from conexion import conectar_bd
 import mysql.connector
+
+app = flask(__name__)
 
 def agregar_registro(conexion):
 

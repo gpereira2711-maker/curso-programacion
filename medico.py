@@ -28,7 +28,7 @@ def agregar_registro(conexion):
 def leer_registros(conexion):
     cursor = conexion.cursor()
     try:
-        cursor.execute("SELECT * FROM medico")
+        cursor.execute("SELECT c.*, p.*, m.* FROM `cita` c INNER JOIN paciente p ON c.ID_paciente = p.ID INNER JOIN medico m ON c.ID_medico = m.ID WHERE c.ID_paciente = 1;")
         resultados = cursor.fetchall()
         for medico in resultados:
             print(medico)        
