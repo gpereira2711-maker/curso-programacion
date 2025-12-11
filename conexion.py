@@ -16,7 +16,7 @@ def conectar_bd():
         return None
     except Exception as error:
         print(f"Error inesperado: {error}")
-        return Nonedxcswd
+        return
     finally:
         if conexion.is_connected():
             print("conexión cerrada")

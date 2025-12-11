@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }}</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin: 40px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1> {{ titulo }}</h1>
+
+    {% if citas %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Cita</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>direccion</th>
+                    <th>Telefono</th>
+                    <th>Cedula</th>
+                    <th>Correo</th>
+                    <th>Nombre Doctor</th>
+                    <th>Apellido Doctor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cita in citas %}
+                <tr>
+                    <td>{{ cita[3] }}</td> <td>{{ cita[4] }}</td> <td>{{ cita[5] }}</td> <td>{{ cita[7] }}</td> <td>{{ cita[8] }}</td> <td>{{ cita[12] }}</td> <td>{{ cita[10] }}</td> <td>{{ cita[13] }}</td> <td>{{ cita[14] }}</td> <td>{{ cita[17] }}</td>  <td>{{ cita[18] }}</td>    
+                </tr>
+
+                {% else %}
+                    <p>No se encontraron registros de citas o hubo un error de conexion.</p>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No se encontraron registros de citas o hubo un error de conexion.</p>
+    {% endif %}    
+</body>
+</html>

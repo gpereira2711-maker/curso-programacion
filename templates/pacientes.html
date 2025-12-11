@@ -22,12 +22,26 @@
                     <th>Nombre</th>
                     <th>Apellido</th>
                     <th>direccion</th>
+                    <th>telefono</th>
+                    <th>Codigo Postal</th>
+                    <th>Fecha de Nacimiento</th>
+                    <th>Cedula</th>
+                    <th>Correo</th>
                 </tr>
             </thead>
             <tbody>
                 {% for paciente in pacientes %}
                 <tr>
-                    <td>{{ paciente[0] }}</td> <td>{{ paciente[1] }}</td> <td>{{ paciente[2] }}</td> <td>{{ paciente[3] }}</td> </tr>
+                    <td>{{ paciente[0] }}</td> 
+                    <td>{{ paciente[1] }}</td> 
+                    <td>{{ paciente[2] }}</td> 
+                    <td>{{ paciente[3] }}</td> 
+                    <td>{{ paciente[4] }}</td> 
+                    <td>{{ paciente[5] }}</td> 
+                    <td>{{ paciente[6] }}</td> 
+                    <td>{{ paciente[7] }}</td> 
+                    <td>{{ paciente[8] }}</td> 
+                </tr>
                 {% else %}
                     <p>No se encontraron registros de pacientes o hubo un error de conexion.</p>
                 {% endfor %}

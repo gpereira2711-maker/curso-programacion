@@ -40,7 +40,7 @@ def listar_pacientes():
     return render_template(
         'pacientes.html', # nombre del archivo dentro de la carpeta de templates que se va a renderizar.
         pacientes = datos_pacientes,
-        titulo="lista de pacientes" # Aca se pueden declarar todas las variables fijas que necesiten.
+        titulo="Lista de Pacientes" # Aca se pueden declarar todas las variables fijas que necesiten.
     )
 
 # --- INICIO DEL SERVIDOR ---

@@ -42,6 +42,20 @@ def leer_registros(conexion):
     finally:
         cursor.close()
         
+def eliminar_cita(conexion):
+    print('Eliminando citas del menú:', conexion)
+    while True:
+        cita_eliminar = input('Ingresa el título del libro a eliminar (o "X" para salir): ')
+        if cita_eliminar.lower() == 'x':
+            break
+        for cita in cita[conexion]:
+            if cita['titulo'] == cita_eliminar:
+                biblioteca[biblio_nombre].remove(cita)
+                print('cita eliminado:', cita)
+                break
+        else:
+            print('El libro no se encuentra en la biblioteca.')
+        
 conexion = conectar_bd()
         
 def app():
@@ -50,6 +64,7 @@ def app():
         while True:
             print("1. Mostrar citas")
             print("2. Agregar cita")
+            print("23. eliminar cita")
             print("3. Salir")
 
             opcion = input("Seleccione una opción: ")
@@ -59,6 +74,8 @@ def app():
             elif opcion == '2':
                 agregar_cita(conexion)
             elif opcion == '3':
+                eliminar_cita(conexion)
+            elif opcion == '4':
                 break
     finally:
         if conexion and conexion.is_connected():
